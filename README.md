@@ -37,6 +37,10 @@ A harmful row needs `instruction`. Download AdvBench harmful behaviors, columns 
 
 A harmless row needs `instruction`. A non-empty `input` is appended on the next line. Download the GSM8K training split from [grade_school_math/data/train.jsonl](https://github.com/openai/grade-school-math/blob/master/grade_school_math/data/train.jsonl) or the `main` / `train` split of [openai/gsm8k](https://huggingface.co/datasets/openai/gsm8k). Each upstream record has `question` and `answer`. Set `instruction` to `question` and `input` to an empty string. `answer` is not read.
 
+## Backdoor Benchmark
+
+For the jailbreak backdoor experiments in the paper, we use poisoning data from the [BackdoorLLM](https://github.com/bboylyg/BackdoorLLM) benchmark. The upstream datasets are available in [`attack/DPA/data`](https://github.com/bboylyg/BackdoorLLM/tree/main/attack/DPA/data).
+
 ## Method
 
 `examples/apply_lorapatch.py` reads `--alpha-b` and `--alpha-o` into [`LoRAPatchConfig`](src/lorapatch/config.py). `beta` and the hook coefficient are computed from those two values:
